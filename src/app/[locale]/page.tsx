@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/site-footer";
 export default async function HomePage({
   params
 }: {
-  params: Promise<{ locale: AppLocale }>;
+  params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
   const t = useTranslations("HomePage");
@@ -25,7 +25,7 @@ export default async function HomePage({
       <div className="hero-wrap">
         <div className="ambient ambient-one" aria-hidden="true" />
         <div className="ambient ambient-two" aria-hidden="true" />
-        <SiteHeader locale={locale} />
+        <SiteHeader locale={locale as AppLocale} />
 
         <section className="hero section-container">
           <div className="hero-copy">
